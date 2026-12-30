@@ -243,14 +243,14 @@ class Kernel extends BaseKernel
                 );
 
                 collect($artisan->all())->each(
-                    function ($command) use ($artisan, $commands) {
+                    function ($command, $name) use ($artisan, $commands) {
                         if (in_array(get_class($command), $commands, true)) {
                             $command->setHidden(true);
                         }
 
                         $command->setApplication($artisan);
 
-                        if ($command instanceof Commands\Command) {
+                        if ($command instanceof Commands\Command && $command->getName() === (string) $name) {
                             $this->app->call([$command, 'schedule']);
                         }
                     }
